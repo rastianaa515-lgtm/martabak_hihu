@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#5b2518">
+  <meta name="description" content="Pesan Martabak Tahu Hihu yang gurih, renyah, dan lezat.">
+  <title>Martabak Tahu Hihu — Gurih, Renyah &amp; Lezat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✿</span>
+      <span>Martabak Tahu Hihu</span>
+    </div>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button type="button" class="active" id="navShop">Pesan</button>
+      <button type="button" id="notifyBtn" class="nav-notify">🔔 Notifikasi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="shopView">
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="eyebrow">Gurih, renyah &amp; lezat</div>
+            <h1>Martabak Tahu<br><em>Hihu!</em></h1>
+            <p>Teman ngemil yang selalu bikin nagih. Dibuat segar, digoreng renyah, lengkap dengan saus spesial.</p>
+            <div class="hero-buttons">
+              <button type="button" class="btn" id="scrollToMenu">Pesan sekarang ↓</button>
+            </div>
+          </div>
+          <div class="hero-photo-wrap">
+            <img class="hero-photo" src="./martabak-hihu-etalase.jpeg" alt="Martabak Tahu Hihu Original dan Mercon dalam kemasan" loading="eager">
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="menu">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow-dark">Dari dapur Hihu</div>
+            <h2>Menu favorit</h2>
+            <p>Pilih rasa yang kamu suka, kami siapkan dengan sepenuh hati.</p>
+          </div>
+          <span class="stock-note">Stok diisi ulang otomatis saat habis dan saat hari berganti (WIB).</span>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section class="section hidden" id="myOrders" style="padding-top:0">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow-dark">Pesanan kamu</div>
+            <h2>Status &amp; ulasan pesanan</h2>
+            <p>Setelah pesanan selesai, kamu bisa memberi bintang dan ulasan di sini.</p>
+          </div>
+        </div>
+        <div id="myOrdersList" class="product-grid"></div>
+      </section>
+
+      <section class="section" id="reviews" style="padding-top:0">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow eyebrow-dark">Cerita pelanggan</div>
+            <h2>Ulasan pelanggan</h2>
+            <p>Ulasan dari pelanggan yang pesanannya sudah selesai.</p>
+          </div>
+          <div id="reviewSummary" class="badge">Memuat ulasan…</div>
+        </div>
+        <div id="reviewsList" class="product-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Popup Keranjang & Data Pemesan (muncul saat klik Beli pada produk) -->
+  <div id="checkoutModal" class="modal-back hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal modal-checkout">
+      <div class="modal-head">
+        <h3 id="checkoutModalTitle">Keranjang &amp; Data Pemesan</h3>
+        <button type="button" id="closeCheckoutModal" class="modal-close" aria-label="Tutup">×</button>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Keranjang belanja</h3>
+          <div id="cartList" class="cart-list"></div>
+          <div class="cart-total"><span>Total</span><span id="cartTotal">Rp0</span></div>
+          <button type="button" id="addMoreItems" class="small-btn wide">+ Tambah menu lain</button>
+        </div>
+        <div class="panel">
+          <h3>Data pemesan</h3>
+          <form id="checkoutForm" class="form-grid">
+            <div class="field">
+              <label for="customerName">Nama lengkap</label>
+              <input id="customerName" required maxlength="100" placeholder="Nama kamu">
+            </div>
+            <div class="field">
+              <label for="customerPhone">Nomor WhatsApp</label>
+              <input id="customerPhone" required maxlength="30" placeholder="08xxxxxxxxxx" inputmode="tel">
+            </div>
+            <div class="field">
+              <label for="customerAddress">Alamat pengantaran</label>
+              <textarea id="customerAddress" required maxlength="300" placeholder="Alamat lengkap dan patokan"></textarea>
+            </div>
+            <fieldset class="pay-group">
+              <legend>Metode pembayaran</legend>
+              <label class="pay-option">
+                <input type="radio" name="paymentType" value="cod" checked>
+                <span class="pay-body"><b>COD</b><small>Bayar tunai saat pesanan tiba</small></span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="paymentType" value="ewallet">
+                <span class="pay-body"><b>E-Wallet</b><small>DANA, GoPay, OVO, ShopeePay</small></span>
+              </label>
+              <div id="ewalletPicker" class="field hidden">
+                <label for="ewalletProvider">Pilih e-wallet</label>
+                <select id="ewalletProvider">
+                  <option value="dana">DANA</option>
+                  <option value="gopay">GoPay</option>
+                  <option value="ovo">OVO</option>
+                  <option value="shopeepay">ShopeePay</option>
+                </select>
+              </div>
+            </fieldset>
+            <button class="btn wide" type="submit">Buat pesanan</button>
+          </form>
+          <p class="muted" id="paymentNote" style="font-size:12px;line-height:1.55;margin-bottom:0">Pembayaran tunai saat pesanan tiba. Pastikan nomor dan alamat sudah benar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol keranjang melayang saat ada item di keranjang -->
+  <button type="button" id="floatingCartBtn" class="floating-cart hidden">
+    <span>🛒 Keranjang</span>
+    <span class="cart-pill" id="floatingCartCount">0</span>
+    <span id="floatingCartTotal">Rp0</span>
+  </button>
+
+  <footer class="footer">Martabak Tahu Hihu · Gurih, renyah &amp; dibuat segar setiap hari.</footer>
+  <div class="toast" id="toast"></div>
+  <div id="modalRoot"></div>
+
+  <!-- Supabase JS SDK v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

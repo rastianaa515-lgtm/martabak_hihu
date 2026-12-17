@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#5b2518">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin — Martabak Tahu Hihu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✿</span>
+      <span>Martabak Tahu Hihu · Admin</span>
+    </div>
+    <nav class="nav" aria-label="Navigasi admin">
+      <a class="nav-link" href="./index.html">Lihat Toko</a>
+      <button type="button" id="notifyBtn" class="nav-notify">🔔 Notifikasi</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="adminView" class="section">
+      <div class="admin-bar">
+        <div>
+          <div class="eyebrow eyebrow-dark">Panel pengelola</div>
+          <h2 style="margin:5px 0">Dashboard admin</h2>
+        </div>
+        <button type="button" id="adminLogin" class="btn">Masuk admin</button>
+      </div>
+
+      <div id="dbStatusBanner" class="admin-banner">Memeriksa koneksi database…</div>
+
+      <div id="adminContent" class="hidden">
+        <div class="stats" id="stats"></div>
+
+        <div class="panel" style="margin-bottom:20px">
+          <h3>Lacak pesanan</h3>
+          <form id="trackForm" class="track-search">
+            <input id="trackId" placeholder="Masukkan nomor pesanan (contoh: HIHU-ABC123)" required>
+            <button class="btn" type="submit">Lacak</button>
+          </form>
+          <div id="trackResult" style="margin-top:18px;max-width:680px"></div>
+        </div>
+
+        <div class="panel">
+          <div class="admin-bar">
+            <h3 style="margin:0">Rekapan pesanan</h3>
+            <button type="button" id="downloadRecap" class="btn">Unduh rekap CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>No. pesanan</th>
+                  <th>Pelanggan</th>
+                  <th>Pesanan</th>
+                  <th>Total</th>
+                  <th>Waktu</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+          <div id="noOrders" class="empty hidden">Belum ada pesanan.</div>
+        </div>
+
+        <div class="panel admin-products">
+          <div class="admin-bar">
+            <h3 style="margin:0">Kelola menu &amp; stok</h3>
+            <button type="button" id="addProduct" class="btn">+ Tambah menu</button>
+          </div>
+          <div class="stock-note" style="margin-bottom:10px">Stok tersedia dihitung otomatis per siklus harian (WIB).</div>
+          <div id="productsAdmin"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Martabak Tahu Hihu · Panel Pengelola.</footer>
+  <div class="toast" id="toast"></div>
+  <div id="modalRoot"></div>
+
+  <!-- Supabase JS SDK v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./db.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
